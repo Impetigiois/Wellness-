@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Officer Wellness</title>
+<meta name="theme-color" content="#0b1424">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wellness">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><strong>Officer Wellness</strong><span id="agency"></span></div>
+  <nav aria-label="Main">
+    <a href="#support" data-tab="support"><span aria-hidden="true"><img src="icons/tab-support.png" alt="" width="40" height="40"></span>Support</a>
+    <a href="#credit" data-tab="credit"><span aria-hidden="true"><img src="icons/tab-credit.png" alt="" width="40" height="40"></span>Credit</a>
+    <a href="#training" data-tab="training"><span aria-hidden="true"><img src="icons/tab-training.png" alt="" width="40" height="40"></span>Train &amp; Diet</a>
+    <a href="#community" data-tab="community"><span aria-hidden="true"><img src="icons/tab-community.png" alt="" width="40" height="40"></span>Community</a>
+    <a href="#toolkit" data-tab="toolkit"><span aria-hidden="true"><img src="icons/tab-toolkit.png" alt="" width="40" height="40"></span>Toolkit</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<noscript><p class="alert">JavaScript is off. Crisis: call or text 988, or call COPLINE 1-800-267-5463.</p></noscript>
+
+<section id="support" class="tab" aria-labelledby="h-support">
+  <h1 id="h-support"><img src="icons/tab-support.png" alt="" width="64" height="64">Support</h1>
+  <p class="alert">Immediate danger? Call <a href="tel:911">911</a>. Need to talk now? <a href="tel:988">988</a> or <a href="tel:18002675463">COPLINE</a>.</p>
+  <h2>24/7 Crisis Lines</h2><div id="crisis" class="grid"></div>
+  <h2>Agency Peer Support Team</h2><div id="peers" class="grid"></div>
+  <h2>Clinical Counseling</h2><div id="counseling" class="grid"></div>
+  <p id="conf-note" class="muted"></p>
+
+  <h2>Spouse &amp; Family Support</h2>
+  <details><summary>Shift-work decompression</summary>
+    <ul><li>Agree on a quiet buffer (20–30 minutes) after shift before logistics or hard topics.</li><li>Post the shift calendar where everyone can see it. Schedule family time like an appointment.</li><li>Protect the officer's sleep: blackout curtains, phone on do-not-disturb, a house signal for "sleeping."</li><li>The spouse needs recovery time too. Trade off on purpose.</li></ul></details>
+  <details><summary>Recognizing cumulative stress</summary>
+    <p>Watch for changes that last more than a couple of weeks:</p>
+    <ul><li>Sleep trouble, irritability, or a short fuse</li><li>Withdrawing from family, friends or hobbies</li><li>Drinking more, or taking more risks</li><li>Constant scanning, trouble relaxing, or feeling numb</li></ul>
+    <p>Name what you see without diagnosing: "You've seemed worn down lately. I'm with you. Would you talk to someone?" If there is talk of suicide or self-harm, call <a href="tel:988">988</a> now, or <a href="tel:911">911</a> if in immediate danger.</p></details>
+  <details><summary>Driveway transitions (for the household)</summary>
+    <ul><li>Send a short "heading home" text as a cue for both sides.</li><li>Greet first, ask questions later.</li><li>Use a simple scale: "Green, yellow or red day?" No details required.</li><li>Kids can have one reliable ritual, such as a hug at the door before gear comes off.</li></ul></details>
+  <details><summary>Direct family access to counseling</summary>
+    <p>Family members can contact a counseling provider directly. Say you are the family of an officer with <span class="agency-name"></span> and ask about eligibility, cost and confidentiality.</p>
+    <div id="family-links" class="actions"></div></details>
+</section>
+
+<section id="credit" class="tab" aria-labelledby="h-credit" hidden>
+  <h1 id="h-credit"><img src="icons/tab-credit.png" alt="" width="64" height="64">Wellness Credit</h1>
+  <p class="note">Your log stays on this device. <strong>"Send" puts the entry in an email to your department</strong>, which may be retained as a record. Do not include test results, diagnoses or counseling details.</p>
+  <form id="credit-form" class="card">
+    <label>Officer name<input name="name" required autocomplete="name" maxlength="80"></label>
+    <label>Serial / Badge #<input name="badge" required maxlength="20"></label>
+    <label>Date<input name="date" type="date" required></label>
+    <label>Category<select name="category" required>
+      <option value="">Select…</option><option>Standard Workout</option><option>Run/Cardio</option><option>Annual Doctor/Physical Exam</option><option>Blood Panel/Lab Work</option><option>Marathon/Organized Race</option><option>Mental Health Check-In</option><option>Other</option></select></label>
+    <label>Duration / details<input name="details" required maxlength="120" placeholder="e.g., 45 minutes"></label>
+    <label>Notes (optional)<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+    <div class="actions"><button class="btn primary" type="submit">Save to My Log</button><button class="btn" type="button" id="send-email">Send to Wellness Email</button></div>
+    <p id="credit-status" role="status"></p>
+  </form>
+  <h2>My Log</h2>
+  <div id="log"></div>
+  <button class="btn danger" type="button" id="clear-all">Erase all my data on this device</button>
+</section>
+
+<section id="training" class="tab" aria-labelledby="h-training" hidden>
+  <h1 id="h-training"><img src="icons/tab-training.png" alt="" width="64" height="64">Training &amp; Diet</h1>
+  <div class="seg" role="group" aria-label="Choose generator">
+    <button type="button" data-sub="workout" aria-pressed="true">Workout Plan</button>
+    <button type="button" data-sub="nutrition" aria-pressed="false">Shift Nutrition</button>
+  </div>
+  <div id="sub-workout">
+    <form id="workout-form" class="card">
+      <label>Primary goal<select name="goal"><option value="strength">Strength &amp; Power</option><option value="hypertrophy">Hypertrophy</option><option value="tactical">Tactical Conditioning</option><option value="endurance">Running/Endurance</option><option value="lowback">Low-Back Friendly</option></select></label>
+      <label>Days per week<select name="days"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      <label>Equipment<select name="equip"><option value="gym">Full Gym</option><option value="garage">Minimal/Garage Gym</option><option value="body">Bodyweight</option></select></label>
+      <button class="btn primary">Generate Plan</button>
+    </form>
+    <div id="plan" aria-live="polite"></div>
+    <p class="muted">General fitness guidance, not medical advice. Get cleared before starting if you have an injury, heart risk or current pain. Stop for chest pain, fainting, or pain that spreads down a leg.</p>
+  </div>
+  <div id="sub-nutrition" hidden>
+    <form id="diet-form" class="card">
+      <label>Goal<select name="goal"><option value="loss">Fat Loss</option><option value="gain">Muscle Gain</option><option value="maintain" selected>Maintenance</option></select></label>
+      <label>Body weight (lbs)<input name="weight" type="number" inputmode="numeric" min="90" max="400" required></label>
+      <label>Shift<select name="shift"><option value="day">Day Shift</option><option value="swing">Swing Shift</option><option value="night">Graveyard/Night Shift</option></select></label>
+      <button class="btn primary">Calculate &amp; Save</button>
+    </form>
+    <div id="diet" aria-live="polite"></div>
+    <p class="muted">Estimates from body weight only; height, age, sex and activity are not included, so adjust by your 2–3 week trend. Talk to a doctor or registered dietitian if you have diabetes, kidney disease, a history of disordered eating, are pregnant, or take medication affected by food.</p>
+  </div>
+</section>
+
+<section id="community" class="tab" aria-labelledby="h-community" hidden>
+  <h1 id="h-community"><img src="icons/tab-community.png" alt="" width="64" height="64">Community</h1>
+  <div id="events" class="grid"></div>
+</section>
+
+<section id="toolkit" class="tab" aria-labelledby="h-toolkit" hidden>
+  <h1 id="h-toolkit"><img src="icons/tab-toolkit.png" alt="" width="64" height="64">Toolkit</h1>
+  <div class="card breathe">
+    <h2>Box Breathing</h2>
+    <div class="stage"><div id="orb" aria-hidden="true"></div><div class="readout"><span id="phase" aria-live="assertive">Ready</span><span id="count" aria-hidden="true">4</span></div></div>
+    <p id="rounds" class="muted">4s inhale · 4s hold · 4s exhale · 4s hold</p>
+    <button type="button" class="btn primary" id="breathe-btn">Start</button>
+    <p class="muted">Not while driving. Stop if you feel dizzy and breathe normally.</p>
+  </div>
+  <details><summary>The Driveway Transition (End-of-Watch Reset)</summary>
+    <ol><li>Park. Engine off. Phone down.</li><li>Do four rounds of box breathing.</li><li>Name one thing from the shift you are leaving in the car, and one thing you did well.</li><li>Drop your shoulders and unclench your jaw.</li><li>Secure gear, change clothes, then greet your people.</li><li>If a call keeps replaying for days, talk to peer support or a counselor.</li></ol></details>
+  <details><summary>Graveyard Shift Sleep Hygiene</summary>
+    <ul><li>Keep a consistent anchor sleep block, even on days off where possible.</li><li>Aim for 7 or more hours in 24; add a planned nap if the main block is short.</li><li>Wear sunglasses on the drive home, if it is safe to do so.</li><li>Make the room dark, cool and quiet.</li><li>Stop caffeine about 6 hours before sleep.</li><li>Skip alcohol as a sleep aid; it breaks up sleep.</li><li>Too drowsy to drive? Nap before leaving or get a ride.</li><li>Ongoing insomnia or loud snoring is worth a doctor visit.</li></ul></details>
+  <details><summary>Perspective: Separating Role from Identity</summary>
+    <p>The badge is something you do and carry well. It is not all of who you are.</p>
+    <ul><li>List three roles you hold off duty. Give one of them time this week.</li><li>Keep at least one friend and one hobby outside law enforcement.</li><li>Notice when command presence follows you home. Switch to curiosity: ask, then listen.</li><li>Judge a shift by your effort and conduct, not only by outcomes you could not control.</li><li>Picture the person you want to be after retirement, and practice being them now.</li></ul></details>
+</section>
+</main>
+<footer class="muted">Not a substitute for emergency or professional care. Personal entries are stored only in this browser.</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
